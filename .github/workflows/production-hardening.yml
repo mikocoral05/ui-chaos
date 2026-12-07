@@ -25,6 +25,7 @@ jobs:
           node-version: '24'
       - name: Resolve security updates
         run: |
+          npm pkg set 'devDependencies.@types/node=^24.0.0'
           npm update --save --package-lock-only --ignore-scripts
           npm audit fix --package-lock-only --ignore-scripts || true
           npm audit --json > "$RUNNER_TEMP/before-audit.json" || true
